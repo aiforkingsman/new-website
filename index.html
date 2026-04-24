@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS 2025 — Smart Event Hub</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Three.js CDN for 3D hero background -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Google Fonts: Display + Body pairing -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ============================================================
+       LOADING SCREEN
+  ============================================================ -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">NX<span>25</span></div>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+      <p class="loader-text">Initializing Event Hub...</p>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       STICKY NAVIGATION
+  ============================================================ -->
+  <nav id="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo">NX<span>25</span></a>
+
+      <!-- Desktop menu -->
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#schedule">Schedule</a></li>
+        <li><a href="#register">Register</a></li>
+        <li><a href="#leaderboard">Leaderboard</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <!-- Hamburger for mobile -->
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile slide-down menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#about" class="mob-link">About</a>
+      <a href="#schedule" class="mob-link">Schedule</a>
+      <a href="#register" class="mob-link">Register</a>
+      <a href="#leaderboard" class="mob-link">Leaderboard</a>
+      <a href="#gallery" class="mob-link">Gallery</a>
+      <a href="#contact" class="mob-link">Contact</a>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       HERO SECTION
+  ============================================================ -->
+  <section id="hero">
+    <!-- Three.js canvas rendered here by JS -->
+    <canvas id="heroCanvas"></canvas>
+
+    <div class="hero-content">
+      <div class="hero-badge reveal-up">COLLEGE TECH FEST · 2025</div>
+      <h1 class="hero-title reveal-up">
+        NEX<span class="neon-text">US</span><br/>
+        <span class="hero-year">2025</span>
+      </h1>
+      <p class="hero-tagline reveal-up">
+        Where Innovation Meets Imagination.<br/>
+        Push Boundaries. Break Limits. Create the Future.
+      </p>
+      <div class="hero-meta reveal-up">
+        <div class="meta-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          March 15–17, 2025
+        </div>
+        <div class="meta-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          Main Auditorium, Block A
+        </div>
+        <div class="meta-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          2,500+ Participants
+        </div>
+      </div>
+      <div class="hero-cta reveal-up">
+        <a href="#register" class="btn-primary" id="ctaBtn">
+          <span>Register Now</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#about" class="btn-ghost">Learn More</a>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator">
+      <div class="scroll-dot"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ABOUT SECTION
+  ============================================================ -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">About the Event</span>
+        <h2 class="section-title">What is <span class="neon-text">NEXUS 2025</span>?</h2>
+        <p class="section-desc">
+          NEXUS is our flagship annual tech fest — a 3-day celebration of technology, creativity,
+          and collaboration. From coding marathons to AI showcases, we bring students from across
+          the region together to compete, learn, and innovate.
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <!-- Card 1 -->
+        <div class="about-card tilt-card" data-tilt>
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <h3>Hackathon</h3>
+          <p>24-hour coding sprint. Build real solutions to real problems. ₹1,00,000 prize pool.</p>
+        </div>
+        <!-- Card 2 -->
+        <div class="about-card tilt-card" data-tilt>
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <h3>AI Showcase</h3>
+          <p>Present your AI/ML models to industry judges. Get mentorship from top tech leaders.</p>
+        </div>
+        <!-- Card 3 -->
+        <div class="about-card tilt-card" data-tilt>
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <h3>Tech Talks</h3>
+          <p>Keynotes from founders, engineers, and visionaries shaping tomorrow's world.</p>
+        </div>
+        <!-- Card 4 -->
+        <div class="about-card tilt-card" data-tilt>
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <h3>Gaming Arena</h3>
+          <p>Competitive esports tournaments with prizes. BGMI, Valorant, and Chess.</p>
+        </div>
+        <!-- Card 5 -->
+        <div class="about-card tilt-card" data-tilt>
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          <h3>Paper Presentations</h3>
+          <p>Share your research. Get published. Connect with academic mentors nationwide.</p>
+        </div>
+        <!-- Card 6 -->
+        <div class="about-card tilt-card" data-tilt>
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <h3>Cultural Night</h3>
+          <p>Music, performances, and celebration. End each day with an unforgettable experience.</p>
+        </div>
+      </div>
+
+      <!-- Stats bar -->
+      <div class="stats-bar">
+        <div class="stat-item">
+          <span class="stat-number" data-target="2500">0</span>
+          <span class="stat-label">Participants</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="48">0</span>
+          <span class="stat-label">Events</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="30">0</span>
+          <span class="stat-label">Colleges</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="100">0</span>
+          <span class="stat-label">Prize Pool (₹K)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SCHEDULE SECTION
+  ============================================================ -->
+  <section id="schedule" class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">3-Day Program</span>
+        <h2 class="section-title">Event <span class="neon-text">Schedule</span></h2>
+      </div>
+
+      <!-- Day tabs -->
+      <div class="day-tabs">
+        <button class="day-tab active" data-day="1">Day 1 · Mar 15</button>
+        <button class="day-tab" data-day="2">Day 2 · Mar 16</button>
+        <button class="day-tab" data-day="3">Day 3 · Mar 17</button>
+      </div>
+
+      <!-- Schedule timelines per day -->
+      <div class="schedule-panel active" id="day1">
+        <div class="timeline">
+          <div class="tl-item" data-expandable>
+            <div class="tl-time">09:00 AM</div>
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-header">
+                <h4>Inauguration Ceremony</h4>
+                <span class="tl-tag tag-blue">Main Stage</span>
+                <svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+              <div class="tl-details">
+                <p>Grand opening with the college principal, chief guests from the industry, and lighting of the ceremonial lamp. Followed by a drone light show.</p>
+              </div>
+            </div>
+          </div>
+          <div class="tl-item" data-expandable>
+            <div class="tl-time">11:00 AM</div>
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-header">
+                <h4>Hackathon Kickoff</h4>
+                <span class="tl-tag tag-green">Hall A</span>
+                <svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+              <div class="tl-details">
+                <p>24-hour hackathon begins. Problem statements revealed. Teams of 2–4. Multiple tracks: FinTech, HealthTech, AgriTech, EdTech.</p>
+              </div>
+            </div>
+          </div>
+          <div class="tl-item" data-expandable>
+            <div class="tl-time">02:00 PM</div>
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-header">
+                <h4>Keynote: Future of AI</h4>
+                <span class="tl-tag tag-purple">Auditorium</span>
+                <svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+              <div class="tl-details">
+                <p>Industry keynote by Mr. Arjun Mehta, CTO of TechCorp India, on the evolving landscape of Artificial Intelligence and career opportunities.</p>
+              </div>
+            </div>
+          </div>
+          <div class="tl-item" data-expandable>
+            <div class="tl-time">07:00 PM</div>
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-header">
+                <h4>Cultural Night — Day 1</h4>
+                <span class="tl-tag tag-orange">Open Grounds</span>
+                <svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+              <div class="tl-details">
+                <p>Live band performance, DJ, and dance showcase by the college performing arts club. Food stalls open all night.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="schedule-panel" id="day2">
+        <div class="timeline">
+          <div class="tl-item" data-expandable>
+            <div class="tl-time">09:00 AM</div>
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-header">
+                <h4>Hackathon Midpoint Review</h4>
+                <span class="tl-tag tag-green">Hall A</span>
+                <svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+              <div class="tl-details">
+                <p>Mentor sessions and mid-point check-in for all hackathon teams. Progress feedback from industry mentors.</p>
+              </div>
+            </div>
+          </div>
+          <div class="tl-item" data-expandable>
+            <div class="tl-time">10:30 AM</div>
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-header">
+                <h4>Gaming Arena Opens</h4>
+                <span class="tl-tag tag-blue">Hall B</span>
+                <svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+              <div class="tl-details">
+                <p>BGMI squad battles (Round 1–3), Chess Masters tournament, and Valorant duo competition. Open registration at the venue.</p>
+              </div>
+            </div>
+          </div>
+          <div class="tl-item" data-expandable>
+            <div class="tl-time">02:00 PM</div>
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-header">
+                <h4>Paper Presentations</h4>
+                <span class="tl-tag tag-purple">Seminar Hall</span>
+                <svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+              <div class="tl-details">
+                <p>Academic paper presentations judged by professors and industry experts. Best papers get published in the college journal.</p>
+              </div>
+            </div>
+          </div>
+          <div class="tl-item" data-expandable>
+            <div class="tl-time">06:00 PM</div>
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-header">
+                <h4>AI Showcase Presentations</h4>
+                <span class="tl-tag tag-orange">Hall C</span>
+                <svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+              <div class="tl-details">
+                <p>Teams present AI/ML projects live. Categories: Computer Vision, NLP, Robotics, and Data Science.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="schedule-panel" id="day3">
+        <div class="timeline">
+          <div class="tl-item" data-expandable>
+            <div class="tl-time">09:00 AM</div>
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-header">
+                <h4>Hackathon Final Submissions</h4>
+                <span class="tl-tag tag-green">Hall A</span>
+                <svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+              <div class="tl-details">
+                <p>Final code freeze at 9 AM. Teams submit projects and prepare 5-minute demo presentations for the judging panel.</p>
+              </div>
+            </div>
+          </div>
+          <div class="tl-item" data-expandable>
+            <div class="tl-time">11:00 AM</div>
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-header">
+                <h4>Finals & Judging</h4>
+                <span class="tl-tag tag-blue">Main Stage</span>
+                <svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+              <div class="tl-details">
+                <p>Top 10 teams from hackathon, gaming, and AI showcase present before the grand jury. Live audience voting included.</p>
+              </div>
+            </div>
+          </div>
+          <div class="tl-item" data-expandable>
+            <div class="tl-time">04:00 PM</div>
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-header">
+                <h4>Awards & Closing Ceremony</h4>
+                <span class="tl-tag tag-orange">Auditorium</span>
+                <svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+              <div class="tl-details">
+                <p>Prize distribution, certificate ceremony, and farewell. Total prize pool: ₹1,00,000. Sponsored by TechCorp, Infosys, and Google.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       REGISTRATION SECTION
+  ============================================================ -->
+  <section id="register" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Join the Movement</span>
+        <h2 class="section-title">Register for <span class="neon-text">NEXUS 2025</span></h2>
+        <p class="section-desc">Secure your spot before seats fill up. Registration is free!</p>
+      </div>
+
+      <div class="form-wrapper">
+        <form id="regForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fullName">Full Name *</label>
+              <input type="text" id="fullName" placeholder="e.g. Priya Sharma" />
+              <span class="form-error" id="nameErr">Please enter your full name.</span>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" placeholder="e.g. priya@college.edu" />
+              <span class="form-error" id="emailErr">Enter a valid email address.</span>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone">Phone Number *</label>
+              <input type="tel" id="phone" placeholder="10-digit mobile number" />
+              <span class="form-error" id="phoneErr">Enter a valid 10-digit number.</span>
+            </div>
+            <div class="form-group">
+              <label for="college">College Name *</label>
+              <input type="text" id="college" placeholder="Your institution name" />
+              <span class="form-error" id="collegeErr">Please enter your college name.</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="event">Choose Event *</label>
+            <select id="event">
+              <option value="">-- Select an Event --</option>
+              <option value="hackathon">Hackathon (24-hour)</option>
+              <option value="ai_showcase">AI Showcase</option>
+              <option value="gaming">Gaming Arena</option>
+              <option value="paper">Paper Presentation</option>
+              <option value="all">All Access Pass</option>
+            </select>
+            <span class="form-error" id="eventErr">Please select an event.</span>
+          </div>
+          <div class="form-group">
+            <label for="message">Message / Team Name (optional)</label>
+            <textarea id="message" rows="3" placeholder="Tell us your team name or any special request..."></textarea>
+          </div>
+          <button type="submit" class="btn-primary btn-full" id="submitBtn">
+            <span>Submit Registration</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </form>
+
+        <!-- Success Message (hidden by default) -->
+        <div class="success-msg" id="successMsg">
+          <div class="success-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h3>You're Registered!</h3>
+          <p>Welcome to NEXUS 2025. Check your email for the confirmation details. See you on March 15! 🚀</p>
+          <button class="btn-ghost" onclick="resetForm()">Register Another</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       LIVE LEADERBOARD
+  ============================================================ -->
+  <section id="leaderboard" class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Live Rankings</span>
+        <h2 class="section-title">Live <span class="neon-text">Leaderboard</span></h2>
+        <p class="section-desc">Real-time standings from Day 1 events. Updated every 30 minutes.</p>
+      </div>
+
+      <div class="lb-controls">
+        <button class="lb-filter active" data-filter="all">All Events</button>
+        <button class="lb-filter" data-filter="hackathon">Hackathon</button>
+        <button class="lb-filter" data-filter="gaming">Gaming</button>
+        <button class="lb-filter" data-filter="ai">AI Showcase</button>
+      </div>
+
+      <div class="lb-wrapper">
+        <table class="lb-table">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Team / Name</th>
+              <th>College</th>
+              <th>Event</th>
+              <th>Points</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="lbBody">
+            <!-- Filled dynamically by JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <p class="lb-note">
+        <span class="pulse-dot"></span>
+        Live scores are updated in real-time. Last synced: <span id="lastSync">--:-- --</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ANNOUNCEMENTS
+  ============================================================ -->
+  <section id="announcements" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Latest Updates</span>
+        <h2 class="section-title">Announce<span class="neon-text">ments</span></h2>
+      </div>
+
+      <div class="announce-ticker">
+        <div class="ticker-label">
+          <span class="pulse-dot"></span> LIVE
+        </div>
+        <div class="ticker-track" id="tickerTrack">
+          <!-- Repeated by JS for seamless loop -->
+        </div>
+      </div>
+
+      <div class="announce-cards" id="announceCards">
+        <!-- Filled by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       GALLERY SECTION
+  ============================================================ -->
+  <section id="gallery" class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Memories</span>
+        <h2 class="section-title">Event <span class="neon-text">Gallery</span></h2>
+        <p class="section-desc">Highlights from NEXUS 2024. This year will be even bigger.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <!-- Gradient placeholder cards (no real images needed) -->
+        <div class="gallery-item gi-large tilt-card" data-tilt>
+          <div class="gallery-overlay">
+            <span>Hackathon Night 🌙</span>
+          </div>
+          <div class="gallery-bg" style="background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);"></div>
+          <div class="gallery-icon">💻</div>
+        </div>
+        <div class="gallery-item tilt-card" data-tilt>
+          <div class="gallery-overlay"><span>AI Showcase 🤖</span></div>
+          <div class="gallery-bg" style="background: linear-gradient(135deg, #1a0033, #6200ea, #1a0033);"></div>
+          <div class="gallery-icon">🤖</div>
+        </div>
+        <div class="gallery-item tilt-card" data-tilt>
+          <div class="gallery-overlay"><span>Gaming Arena 🎮</span></div>
+          <div class="gallery-bg" style="background: linear-gradient(135deg, #004d40, #00897b, #004d40);"></div>
+          <div class="gallery-icon">🎮</div>
+        </div>
+        <div class="gallery-item tilt-card" data-tilt>
+          <div class="gallery-overlay"><span>Keynote Stage 🎤</span></div>
+          <div class="gallery-bg" style="background: linear-gradient(135deg, #bf360c, #e64a19, #bf360c);"></div>
+          <div class="gallery-icon">🎤</div>
+        </div>
+        <div class="gallery-item gi-large tilt-card" data-tilt>
+          <div class="gallery-overlay"><span>Cultural Night 🎵</span></div>
+          <div class="gallery-bg" style="background: linear-gradient(135deg, #0d0d0d, #1a237e, #311b92);"></div>
+          <div class="gallery-icon">🎵</div>
+        </div>
+        <div class="gallery-item tilt-card" data-tilt>
+          <div class="gallery-overlay"><span>Awards 🏆</span></div>
+          <div class="gallery-bg" style="background: linear-gradient(135deg, #33691e, #558b2f, #33691e);"></div>
+          <div class="gallery-icon">🏆</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CONTACT / COORDINATORS
+  ============================================================ -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Reach Out</span>
+        <h2 class="section-title">Meet the <span class="neon-text">Team</span></h2>
+        <p class="section-desc">Have questions? Our coordinators are here to help.</p>
+      </div>
+
+      <div class="coord-grid">
+        <div class="coord-card tilt-card" data-tilt>
+          <div class="coord-avatar">AK</div>
+          <h4>Aryan Kumar</h4>
+          <p class="coord-role">Event Director</p>
+          <a href="tel:+919876543210" class="coord-phone">+91 98765 43210</a>
+          <a href="mailto:aryan@nexus25.in" class="coord-email">aryan@nexus25.in</a>
+        </div>
+        <div class="coord-card tilt-card" data-tilt>
+          <div class="coord-avatar">PS</div>
+          <h4>Priya Sharma</h4>
+          <p class="coord-role">Technical Head</p>
+          <a href="tel:+919876543211" class="coord-phone">+91 98765 43211</a>
+          <a href="mailto:priya@nexus25.in" class="coord-email">priya@nexus25.in</a>
+        </div>
+        <div class="coord-card tilt-card" data-tilt>
+          <div class="coord-avatar">RV</div>
+          <h4>Rohan Verma</h4>
+          <p class="coord-role">Hackathon Lead</p>
+          <a href="tel:+919876543212" class="coord-phone">+91 98765 43212</a>
+          <a href="mailto:rohan@nexus25.in" class="coord-email">rohan@nexus25.in</a>
+        </div>
+        <div class="coord-card tilt-card" data-tilt>
+          <div class="coord-avatar">NK</div>
+          <h4>Neha Kapoor</h4>
+          <p class="coord-role">Design & Media</p>
+          <a href="tel:+919876543213" class="coord-phone">+91 98765 43213</a>
+          <a href="mailto:neha@nexus25.in" class="coord-email">neha@nexus25.in</a>
+        </div>
+        <div class="coord-card tilt-card" data-tilt>
+          <div class="coord-avatar">SR</div>
+          <h4>Siddharth Rao</h4>
+          <p class="coord-role">Logistics Head</p>
+          <a href="tel:+919876543214" class="coord-phone">+91 98765 43214</a>
+          <a href="mailto:sid@nexus25.in" class="coord-email">sid@nexus25.in</a>
+        </div>
+        <div class="coord-card tilt-card" data-tilt>
+          <div class="coord-avatar">AM</div>
+          <h4>Ananya Mishra</h4>
+          <p class="coord-role">Sponsorship Lead</p>
+          <a href="tel:+919876543215" class="coord-phone">+91 98765 43215</a>
+          <a href="mailto:ananya@nexus25.in" class="coord-email">ananya@nexus25.in</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer id="footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo">NX<span>25</span></div>
+          <p>NEXUS 2025 — The annual tech fest of<br/>Excellence Institute of Technology, Hyderabad.</p>
+          <div class="social-links">
+            <!-- Instagram -->
+            <a href="#" class="social-link" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+            </a>
+            <!-- Twitter/X -->
+            <a href="#" class="social-link" aria-label="Twitter">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+            </a>
+            <!-- LinkedIn -->
+            <a href="#" class="social-link" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <!-- YouTube -->
+            <a href="#" class="social-link" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.95C5.12 20 12 20 12 20s6.88 0 8.59-.47a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="currentColor" stroke="none"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-links-group">
+          <h5>Quick Links</h5>
+          <a href="#about">About Event</a>
+          <a href="#schedule">Schedule</a>
+          <a href="#register">Register</a>
+          <a href="#leaderboard">Leaderboard</a>
+          <a href="#gallery">Gallery</a>
+        </div>
+
+        <div class="footer-links-group">
+          <h5>Events</h5>
+          <a href="#register">Hackathon</a>
+          <a href="#register">AI Showcase</a>
+          <a href="#register">Gaming Arena</a>
+          <a href="#register">Paper Presentation</a>
+          <a href="#register">Cultural Night</a>
+        </div>
+
+        <div class="footer-links-group">
+          <h5>Info</h5>
+          <a href="#contact">Contact Us</a>
+          <a href="#">Sponsorship</a>
+          <a href="#">FAQ</a>
+          <a href="#">Privacy Policy</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2025 NEXUS — Excellence Institute of Technology. All rights reserved.</p>
+        <p>Designed with ❤️ by the NEXUS Web Team</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button id="backToTop" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
